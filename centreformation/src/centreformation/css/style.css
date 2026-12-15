@@ -158,3 +158,28 @@
     -fx-text-fill: white;
     -fx-font-weight: bold;
 }
+
+/* ---------- Tableau de bord : cartes de totaux ---------- */
+.stat-card {
+    -fx-background-radius: 10;
+    -fx-padding: 12 18 12 18;
+    -fx-spacing: 2;
+    -fx-alignment: center-left;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 8, 0, 0, 2);
+}
+
+.stat-valeur {
+    -fx-text-fill: white;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.stat-titre {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+.stat-bleu   { -fx-background-color: #2f80ed; }
+.stat-vert   { -fx-background-color: #27ae60; }
+.stat-orange { -fx-background-color: #f2994a; }
+.stat-violet { -fx-background-color: #9b51e0; }

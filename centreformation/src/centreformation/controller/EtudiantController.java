@@ -1,11 +1,16 @@
 package centreformation.controller;
 
+import java.sql.Connection;
+import java.sql.Date;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 
-import centreformation.dao.EtudiantDAO;
+import centreformation.dao.Connexion;
 import centreformation.model.Etudiant;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -17,58 +22,41 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 /**
- * Controleur de l'ecran "Etudiants".
- * Il lit le formulaire, verifie les donnees, puis demande au DAO
- * d'agir sur la base. Il ne contient aucun SQL.
+ * Controleur de l'ecran "Etudiants". Le SQL est ecrit directement ici.
+ *
+ * Lien avec Scene Builder :
+ *  - chaque @FXML ci-dessous porte le meme nom que le "fx:id" du composant
+ *  - chaque methode @FXML porte le meme nom que le "On Action" du bouton
  */
 public class EtudiantController {
 
-    // ---------- Elements de l'interface (relies par fx:id) ----------
-    @FXML
-    private TextField txtNom;
-    @FXML
-    private TextField txtPrenom;
-    @FXML
-    private TextField txtCin;
-    @FXML
-    private DatePicker dpNaissance;
-    @FXML
-    private TextField txtTelephone;
-    @FXML
-    private TextField txtEmail;
-    @FXML
-    private TextField txtAdresse;
-    @FXML
-    private TextField txtRecherche;
+    // ---------- Composants dessines dans Scene Builder (fx:id) ----------
+    @FXML private TextField txtId;
+    @FXML private TextField txtNom;
+    @FXML private TextField txtPrenom;
+    @FXML private TextField txtCin;
+    @FXML private TextField txtTelephone;
+    @FXML private TextField txtEmail;
+    @FXML private TextField txtAdresse;
+    @FXML private DatePicker dpNaissance;
+    @FXML private TextField txtRecherche;
 
-    @FXML
-    private TableView<Etudiant> tableEtudiants;
-    @FXML
-    private TableColumn<Etudiant, Integer> colId;
-    @FXML
-    private TableColumn<Etudiant, String> colNom;
-    @FXML
-    private TableColumn<Etudiant, String> colPrenom;
-    @FXML
-    private TableColumn<Etudiant, String> colCin;
-    @FXML
-    private TableColumn<Etudiant, LocalDate> colNaissance;
-    @FXML
-    private TableColumn<Etudiant, String> colTelephone;
-    @FXML
-    private TableColumn<Etudiant, String> colEmail;
-    @FXML
-    private TableColumn<Etudiant, String> colAdresse;
+    @FXML private TableView<Etudiant> table;
+    @FXML private TableColumn<Etudiant, Integer> colId;
+    @FXML private TableColumn<Etudiant, String> colNom;
+    @FXML private TableColumn<Etudiant, String> colPrenom;
+    @FXML private TableColumn<Etudiant, String> colCin;
+    @FXML private TableColumn<Etudiant, LocalDate> colNaissance;
+    @FXML private TableColumn<Etudiant, String> colTelephone;
+    @FXML private TableColumn<Etudiant, String> colEmail;
+    @FXML private TableColumn<Etudiant, String> colAdresse;
 
-    private final EtudiantDAO dao = new EtudiantDAO();
+    // ---------- Demarrage de l'ecran ----------
 
-    // ---------- Initialisation ----------
-
-    // Appelee automatiquement apres le chargement du FXML
+    // JavaFX appelle cette methode automatiquement, une fois l'ecran charge
     @FXML
     public void initialize() {
-        // Chaque colonne affiche l'attribut de Etudiant du meme nom
-        // (ex : "nom" -> getNom())
+        // 1. Chaque colonne affiche un attribut de Etudiant ("nom" -> getNom())
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colNom.setCellValueFactory(new PropertyValueFactory<>("nom"));
         colPrenom.setCellValueFactory(new PropertyValueFactory<>("prenom"));
@@ -78,192 +66,225 @@ public class EtudiantController {
         colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
         colAdresse.setCellValueFactory(new PropertyValueFactory<>("adresse"));
 
-        // Clic sur une ligne : le formulaire se remplit
-        tableEtudiants.getSelectionModel().selectedItemProperty().addListener(
-            (observable, ancien, selection) -> {
-                if (selection != null) {
-                    remplirFormulaire(selection);
+        // 2. Clic sur une ligne : le formulaire se remplit
+        table.getSelectionModel().selectedItemProperty().addListener(
+            (observable, ancien, etudiant) -> {
+                if (etudiant != null) {
+                    remplirFormulaire(etudiant);
                 }
             });
 
-        // Recherche en direct : le tableau se met a jour a chaque lettre tapee
+        // 3. Recherche en direct : le tableau se met a jour a chaque lettre
         txtRecherche.textProperty().addListener(
             (observable, ancien, nouveau) -> chargerTable());
 
         chargerTable();
     }
 
-    // ---------- Actions des boutons ----------
+    // ---------- Boutons (On Action dans Scene Builder) ----------
 
     @FXML
     private void ajouter() {
-        Etudiant etudiant = lireFormulaire(0);
-        if (etudiant == null) {
-            return; // donnees invalides : le message a deja ete affiche
+        if (champsVides()) {
+            message("Tous les champs sont obligatoires.");
+            return;
         }
 
+        String cin = txtCin.getText().trim().toUpperCase();
+        String sql = "INSERT INTO etudiant "
+                   + "(nom, prenom, cin, date_naissance, telephone, email, adresse) "
+                   + "VALUES (?, ?, ?, ?, ?, ?, ?)";
         try {
-            if (dao.existeCin(etudiant.getCin(), 0)) {
-                afficherAlerte(AlertType.ERROR, "Ce CIN existe déjà.");
+            // Regle 1 : le CIN doit etre unique
+            if (cinExiste(cin, 0)) {
+                message("Ce CIN existe déjà.");
                 return;
             }
-            dao.ajouter(etudiant);
-            chargerTable();
-            viderFormulaire();
-            afficherAlerte(AlertType.INFORMATION, "Étudiant ajouté avec succès.");
+            try (Connection cn = Connexion.getConnection();
+                 PreparedStatement ps = cn.prepareStatement(sql)) {
+                donnerValeurs(ps, cin);
+                ps.executeUpdate();
+            }
         } catch (SQLException ex) {
-            afficherErreurBase(ex);
+            message("Erreur de base de données : " + ex.getMessage());
+            return;
         }
+
+        chargerTable();
+        vider();
     }
 
     @FXML
     private void modifier() {
-        Etudiant selection = tableEtudiants.getSelectionModel().getSelectedItem();
+        Etudiant selection = table.getSelectionModel().getSelectedItem();
         if (selection == null) {
-            afficherAlerte(AlertType.WARNING, "Sélectionnez d'abord un étudiant dans le tableau.");
+            message("Sélectionnez d'abord un étudiant dans le tableau.");
+            return;
+        }
+        if (champsVides()) {
+            message("Tous les champs sont obligatoires.");
             return;
         }
 
-        Etudiant etudiant = lireFormulaire(selection.getId());
-        if (etudiant == null) {
-            return;
-        }
-
+        String cin = txtCin.getText().trim().toUpperCase();
+        String sql = "UPDATE etudiant SET nom = ?, prenom = ?, cin = ?, "
+                   + "date_naissance = ?, telephone = ?, email = ?, adresse = ? "
+                   + "WHERE id_etudiant = ?";
         try {
-            if (dao.existeCin(etudiant.getCin(), etudiant.getId())) {
-                afficherAlerte(AlertType.ERROR, "Ce CIN est déjà utilisé par un autre étudiant.");
+            if (cinExiste(cin, selection.getId())) {
+                message("Ce CIN est déjà utilisé par un autre étudiant.");
                 return;
             }
-            dao.modifier(etudiant);
-            chargerTable();
-            viderFormulaire();
-            afficherAlerte(AlertType.INFORMATION, "Étudiant modifié avec succès.");
+            try (Connection cn = Connexion.getConnection();
+                 PreparedStatement ps = cn.prepareStatement(sql)) {
+                donnerValeurs(ps, cin);
+                ps.setInt(8, selection.getId());
+                ps.executeUpdate();
+            }
         } catch (SQLException ex) {
-            afficherErreurBase(ex);
+            message("Erreur de base de données : " + ex.getMessage());
+            return;
         }
+
+        chargerTable();
+        vider();
     }
 
     @FXML
     private void supprimer() {
-        Etudiant selection = tableEtudiants.getSelectionModel().getSelectedItem();
+        Etudiant selection = table.getSelectionModel().getSelectedItem();
         if (selection == null) {
-            afficherAlerte(AlertType.WARNING, "Sélectionnez d'abord un étudiant dans le tableau.");
+            message("Sélectionnez d'abord un étudiant dans le tableau.");
             return;
         }
 
-        // Demande de confirmation
-        Alert confirmation = new Alert(AlertType.CONFIRMATION);
-        confirmation.setTitle("Confirmation");
-        confirmation.setHeaderText(null);
-        confirmation.setContentText("Supprimer l'étudiant "
-            + selection.getPrenom() + " " + selection.getNom() + " ?");
-
+        Alert confirmation = new Alert(AlertType.CONFIRMATION, "Supprimer cet étudiant ?");
         if (confirmation.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
             return;
         }
 
-        try {
-            dao.supprimer(selection.getId());
-            chargerTable();
-            viderFormulaire();
+        String sql = "DELETE FROM etudiant WHERE id_etudiant = ?";
+        try (Connection cn = Connexion.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
+            ps.setInt(1, selection.getId());
+            ps.executeUpdate();
+
         } catch (SQLException ex) {
-            // 1451 = erreur MySQL "cle etrangere" (l'etudiant a des inscriptions)
+            // 1451 = MySQL refuse : l'etudiant a des inscriptions (cle etrangere)
             if (ex.getErrorCode() == 1451) {
-                afficherAlerte(AlertType.ERROR,
-                    "Impossible de supprimer : cet étudiant a des inscriptions.");
+                message("Impossible de supprimer : cet étudiant a des inscriptions.");
             } else {
-                afficherErreurBase(ex);
+                message("Erreur de base de données : " + ex.getMessage());
             }
+            return;
         }
+
+        chargerTable();
+        vider();
     }
 
     @FXML
-    private void viderFormulaire() {
+    private void vider() {
+        txtId.clear();
         txtNom.clear();
         txtPrenom.clear();
         txtCin.clear();
-        dpNaissance.setValue(null);
         txtTelephone.clear();
         txtEmail.clear();
         txtAdresse.clear();
-        tableEtudiants.getSelectionModel().clearSelection();
+        dpNaissance.setValue(null);
+        table.getSelectionModel().clearSelection();
     }
 
     // ---------- Methodes utilitaires ----------
 
-    // Recharge le tableau selon le texte de recherche
+    // Lit la table "etudiant" (filtree par la recherche) et remplit le tableau
     private void chargerTable() {
-        try {
-            String motCle = txtRecherche.getText().trim();
-            tableEtudiants.setItems(
-                FXCollections.observableArrayList(dao.rechercher(motCle)));
+        ObservableList<Etudiant> liste = FXCollections.observableArrayList();
+        String sql = "SELECT * FROM etudiant "
+                   + "WHERE nom LIKE ? OR prenom LIKE ? OR cin LIKE ? "
+                   + "ORDER BY nom, prenom";
+
+        try (Connection cn = Connexion.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
+            String motif = "%" + txtRecherche.getText().trim() + "%";
+            ps.setString(1, motif);
+            ps.setString(2, motif);
+            ps.setString(3, motif);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                // Chaque ligne SQL devient un objet Etudiant
+                while (rs.next()) {
+                    liste.add(new Etudiant(
+                        rs.getInt("id_etudiant"),
+                        rs.getString("nom"),
+                        rs.getString("prenom"),
+                        rs.getString("cin"),
+                        rs.getDate("date_naissance").toLocalDate(),
+                        rs.getString("telephone"),
+                        rs.getString("email"),
+                        rs.getString("adresse")));
+                }
+            }
+            table.setItems(liste);
+
         } catch (SQLException ex) {
-            afficherErreurBase(ex);
+            message("Erreur de base de données : " + ex.getMessage());
+        }
+    }
+
+    // Place les valeurs du formulaire dans les 7 "?" de INSERT / UPDATE
+    private void donnerValeurs(PreparedStatement ps, String cin) throws SQLException {
+        ps.setString(1, txtNom.getText().trim());
+        ps.setString(2, txtPrenom.getText().trim());
+        ps.setString(3, cin);
+        ps.setDate(4, Date.valueOf(dpNaissance.getValue()));
+        ps.setString(5, txtTelephone.getText().trim());
+        ps.setString(6, txtEmail.getText().trim());
+        ps.setString(7, txtAdresse.getText().trim());
+    }
+
+    // Vrai si un AUTRE etudiant a deja ce CIN (idExclu = 0 pour un nouvel etudiant)
+    private boolean cinExiste(String cin, int idExclu) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM etudiant WHERE cin = ? AND id_etudiant <> ?";
+        try (Connection cn = Connexion.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
+            ps.setString(1, cin);
+            ps.setInt(2, idExclu);
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt(1) > 0;
+            }
         }
     }
 
     // Copie un etudiant dans les champs du formulaire
     private void remplirFormulaire(Etudiant e) {
+        txtId.setText(String.valueOf(e.getId()));
         txtNom.setText(e.getNom());
         txtPrenom.setText(e.getPrenom());
         txtCin.setText(e.getCin());
-        dpNaissance.setValue(e.getDateNaissance());
         txtTelephone.setText(e.getTelephone());
         txtEmail.setText(e.getEmail());
         txtAdresse.setText(e.getAdresse());
+        dpNaissance.setValue(e.getDateNaissance());
     }
 
-    /**
-     * Lit le formulaire et verifie les donnees.
-     * Retourne l'etudiant, ou null si une donnee est invalide
-     * (dans ce cas, un message d'erreur est affiche).
-     */
-    private Etudiant lireFormulaire(int id) {
-        String nom = txtNom.getText().trim();
-        String prenom = txtPrenom.getText().trim();
-        String cin = txtCin.getText().trim().toUpperCase();
-        LocalDate naissance = dpNaissance.getValue();
-        String telephone = txtTelephone.getText().trim();
-        String email = txtEmail.getText().trim();
-        String adresse = txtAdresse.getText().trim();
-
-        // Regle 12 : champs obligatoires
-        if (nom.isEmpty() || prenom.isEmpty() || cin.isEmpty() || naissance == null
-                || telephone.isEmpty() || email.isEmpty() || adresse.isEmpty()) {
-            afficherAlerte(AlertType.WARNING, "Tous les champs sont obligatoires.");
-            return null;
-        }
-        // CIN marocain : 1 ou 2 lettres suivies de 5 ou 6 chiffres
-        if (!cin.matches("[A-Z]{1,2}[0-9]{5,6}")) {
-            afficherAlerte(AlertType.WARNING, "CIN invalide (exemple : AB123456).");
-            return null;
-        }
-        if (!naissance.isBefore(LocalDate.now())) {
-            afficherAlerte(AlertType.WARNING, "La date de naissance doit être dans le passé.");
-            return null;
-        }
-        if (!telephone.matches("[0-9+ ]{8,15}")) {
-            afficherAlerte(AlertType.WARNING, "Numéro de téléphone invalide.");
-            return null;
-        }
-        if (!email.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
-            afficherAlerte(AlertType.WARNING, "Adresse e-mail invalide.");
-            return null;
-        }
-
-        return new Etudiant(id, nom, prenom, cin, naissance, telephone, email, adresse);
+    // Regle 12 : vrai si un champ obligatoire est vide
+    private boolean champsVides() {
+        return txtNom.getText().trim().isEmpty()
+            || txtPrenom.getText().trim().isEmpty()
+            || txtCin.getText().trim().isEmpty()
+            || txtTelephone.getText().trim().isEmpty()
+            || txtEmail.getText().trim().isEmpty()
+            || txtAdresse.getText().trim().isEmpty()
+            || dpNaissance.getValue() == null;
     }
 
-    private void afficherAlerte(AlertType type, String message) {
-        Alert alerte = new Alert(type);
-        alerte.setTitle("Étudiants");
-        alerte.setHeaderText(null);
-        alerte.setContentText(message);
-        alerte.showAndWait();
-    }
-
-    private void afficherErreurBase(SQLException ex) {
-        ex.printStackTrace();
-        afficherAlerte(AlertType.ERROR, "Erreur de base de données : " + ex.getMessage());
+    private void message(String texte) {
+        new Alert(AlertType.INFORMATION, texte).showAndWait();
     }
 }

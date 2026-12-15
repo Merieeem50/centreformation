@@ -1,93 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.AnchorPane?>
 
-<VBox spacing="15.0"
-      xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="centreformation.controller.EtudiantController">
-   <padding>
-      <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
-   </padding>
+<AnchorPane prefHeight="620.0" prefWidth="880.0"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="centreformation.controller.EtudiantController">
    <children>
 
-      <Label styleClass="page-titre" text="Gestion des étudiants" />
+      <!-- Colonne de gauche -->
+      <Label layoutX="20.0" layoutY="25.0" styleClass="champ-label" text="ID :" />
+      <TextField fx:id="txtId" editable="false" layoutX="130.0" layoutY="20.0" prefWidth="250.0" />
 
-      <!-- Formulaire -->
-      <VBox spacing="12.0" styleClass="card">
-         <children>
-            <GridPane hgap="15.0" vgap="10.0">
-               <columnConstraints>
-                  <ColumnConstraints minWidth="95.0" />
-                  <ColumnConstraints hgrow="ALWAYS" />
-                  <ColumnConstraints minWidth="95.0" />
-                  <ColumnConstraints hgrow="ALWAYS" />
-               </columnConstraints>
-               <children>
-                  <Label styleClass="champ-label" text="Nom" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                  <TextField fx:id="txtNom" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                  <Label styleClass="champ-label" text="Prénom" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                  <TextField fx:id="txtPrenom" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+      <Label layoutX="20.0" layoutY="65.0" styleClass="champ-label" text="Nom :" />
+      <TextField fx:id="txtNom" layoutX="130.0" layoutY="60.0" prefWidth="250.0" />
 
-                  <Label styleClass="champ-label" text="CIN" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                  <TextField fx:id="txtCin" promptText="Ex : AB123456" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                  <Label styleClass="champ-label" text="Date de naissance" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                  <DatePicker fx:id="dpNaissance" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+      <Label layoutX="20.0" layoutY="105.0" styleClass="champ-label" text="Prénom :" />
+      <TextField fx:id="txtPrenom" layoutX="130.0" layoutY="100.0" prefWidth="250.0" />
 
-                  <Label styleClass="champ-label" text="Téléphone" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                  <TextField fx:id="txtTelephone" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <Label styleClass="champ-label" text="E-mail" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                  <TextField fx:id="txtEmail" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+      <Label layoutX="20.0" layoutY="145.0" styleClass="champ-label" text="CIN :" />
+      <TextField fx:id="txtCin" layoutX="130.0" layoutY="140.0" prefWidth="250.0" />
 
-                  <Label styleClass="champ-label" text="Adresse" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                  <TextField fx:id="txtAdresse" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" />
-               </children>
-            </GridPane>
+      <!-- Colonne de droite -->
+      <Label layoutX="420.0" layoutY="25.0" styleClass="champ-label" text="Téléphone :" />
+      <TextField fx:id="txtTelephone" layoutX="560.0" layoutY="20.0" prefWidth="300.0" />
 
-            <HBox spacing="10.0">
-               <children>
-                  <Button onAction="#ajouter" styleClass="btn-primary" text="Ajouter" />
-                  <Button onAction="#modifier" styleClass="btn-primary" text="Modifier" />
-                  <Button onAction="#supprimer" styleClass="btn-danger" text="Supprimer" />
-                  <Button onAction="#viderFormulaire" styleClass="btn-secondary" text="Vider le formulaire" />
-               </children>
-            </HBox>
-         </children>
-      </VBox>
+      <Label layoutX="420.0" layoutY="65.0" styleClass="champ-label" text="Email :" />
+      <TextField fx:id="txtEmail" layoutX="560.0" layoutY="60.0" prefWidth="300.0" />
 
-      <!-- Recherche et tableau -->
-      <VBox spacing="10.0" styleClass="card" VBox.vgrow="ALWAYS">
-         <children>
-            <HBox alignment="CENTER_LEFT" spacing="10.0">
-               <children>
-                  <Label styleClass="champ-label" text="Rechercher" />
-                  <TextField fx:id="txtRecherche" prefWidth="300.0" promptText="Nom, prénom ou CIN" />
-               </children>
-            </HBox>
+      <Label layoutX="420.0" layoutY="105.0" styleClass="champ-label" text="Adresse :" />
+      <TextField fx:id="txtAdresse" layoutX="560.0" layoutY="100.0" prefWidth="300.0" />
 
-            <TableView fx:id="tableEtudiants" VBox.vgrow="ALWAYS">
-               <columns>
-                  <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
-                  <TableColumn fx:id="colNom" prefWidth="110.0" text="Nom" />
-                  <TableColumn fx:id="colPrenom" prefWidth="110.0" text="Prénom" />
-                  <TableColumn fx:id="colCin" prefWidth="90.0" text="CIN" />
-                  <TableColumn fx:id="colNaissance" prefWidth="105.0" text="Naissance" />
-                  <TableColumn fx:id="colTelephone" prefWidth="110.0" text="Téléphone" />
-                  <TableColumn fx:id="colEmail" prefWidth="190.0" text="E-mail" />
-                  <TableColumn fx:id="colAdresse" prefWidth="120.0" text="Adresse" />
-               </columns>
-            </TableView>
-         </children>
-      </VBox>
+      <Label layoutX="420.0" layoutY="145.0" styleClass="champ-label" text="Date de naissance :" />
+      <DatePicker fx:id="dpNaissance" layoutX="560.0" layoutY="140.0" prefWidth="300.0" />
+
+      <!-- Boutons -->
+      <Button layoutX="20.0" layoutY="190.0" onAction="#ajouter" prefWidth="100.0"
+              styleClass="btn-primary" text="Ajouter" />
+      <Button layoutX="130.0" layoutY="190.0" onAction="#modifier" prefWidth="100.0"
+              styleClass="btn-primary" text="Modifier" />
+      <Button layoutX="240.0" layoutY="190.0" onAction="#supprimer" prefWidth="100.0"
+              styleClass="btn-danger" text="Supprimer" />
+      <Button layoutX="350.0" layoutY="190.0" onAction="#vider" prefWidth="100.0"
+              styleClass="btn-secondary" text="Vider" />
+
+      <!-- Recherche -->
+      <Label layoutX="20.0" layoutY="248.0" styleClass="champ-label" text="Rechercher :" />
+      <TextField fx:id="txtRecherche" layoutX="130.0" layoutY="243.0" prefWidth="320.0"
+                 promptText="Nom, prénom ou CIN" />
+
+      <!-- Tableau -->
+      <TableView fx:id="table" layoutX="20.0" layoutY="285.0" prefHeight="315.0" prefWidth="840.0">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+            <TableColumn fx:id="colNom" prefWidth="100.0" text="Nom" />
+            <TableColumn fx:id="colPrenom" prefWidth="100.0" text="Prénom" />
+            <TableColumn fx:id="colCin" prefWidth="90.0" text="CIN" />
+            <TableColumn fx:id="colNaissance" prefWidth="105.0" text="Naissance" />
+            <TableColumn fx:id="colTelephone" prefWidth="110.0" text="Téléphone" />
+            <TableColumn fx:id="colEmail" prefWidth="170.0" text="Email" />
+            <TableColumn fx:id="colAdresse" prefWidth="115.0" text="Adresse" />
+         </columns>
+      </TableView>
    </children>
-</VBox>
+</AnchorPane>

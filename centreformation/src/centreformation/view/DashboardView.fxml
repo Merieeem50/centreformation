@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="620.0" prefWidth="880.0"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="centreformation.controller.DashboardController">
+   <children>
+
+      <!-- Les 4 cartes de totaux -->
+      <VBox layoutX="20.0" layoutY="20.0" prefHeight="80.0" prefWidth="195.0"
+            styleClass="stat-card, stat-bleu">
+         <children>
+            <Label fx:id="lblEtudiants" styleClass="stat-valeur" text="0" />
+            <Label styleClass="stat-titre" text="Étudiants" />
+         </children>
+      </VBox>
+
+      <VBox layoutX="235.0" layoutY="20.0" prefHeight="80.0" prefWidth="195.0"
+            styleClass="stat-card, stat-vert">
+         <children>
+            <Label fx:id="lblFormateurs" styleClass="stat-valeur" text="0" />
+            <Label styleClass="stat-titre" text="Formateurs" />
+         </children>
+      </VBox>
+
+      <VBox layoutX="450.0" layoutY="20.0" prefHeight="80.0" prefWidth="195.0"
+            styleClass="stat-card, stat-orange">
+         <children>
+            <Label fx:id="lblFormations" styleClass="stat-valeur" text="0" />
+            <Label styleClass="stat-titre" text="Formations" />
+         </children>
+      </VBox>
+
+      <VBox layoutX="665.0" layoutY="20.0" prefHeight="80.0" prefWidth="195.0"
+            styleClass="stat-card, stat-violet">
+         <children>
+            <Label fx:id="lblInscriptions" styleClass="stat-valeur" text="0" />
+            <Label styleClass="stat-titre" text="Inscriptions" />
+         </children>
+      </VBox>
+
+      <!-- Statistiques -->
+      <PieChart fx:id="chartStatuts" layoutX="20.0" layoutY="115.0" prefHeight="250.0"
+                prefWidth="415.0" title="Inscriptions par statut" />
+
+      <BarChart fx:id="chartFormations" layoutX="445.0" layoutY="115.0" prefHeight="250.0"
+                prefWidth="415.0" title="Inscriptions par formation">
+         <xAxis>
+            <CategoryAxis side="BOTTOM" />
+         </xAxis>
+         <yAxis>
+            <NumberAxis side="LEFT" />
+         </yAxis>
+      </BarChart>
+
+      <!-- Dernieres inscriptions -->
+      <Label layoutX="20.0" layoutY="372.0" styleClass="champ-label" text="Dernières inscriptions" />
+      <TableView fx:id="tableDernieres" layoutX="20.0" layoutY="397.0" prefHeight="208.0" prefWidth="840.0">
+         <columns>
+            <TableColumn fx:id="colEtudiant" prefWidth="260.0" text="Étudiant" />
+            <TableColumn fx:id="colFormation" prefWidth="280.0" text="Formation" />
+            <TableColumn fx:id="colDate" prefWidth="150.0" text="Date" />
+            <TableColumn fx:id="colStatut" prefWidth="150.0" text="Statut" />
+         </columns>
+      </TableView>
+   </children>
+</AnchorPane>

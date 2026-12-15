@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="620.0" prefWidth="880.0"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="centreformation.controller.FormationController">
+   <children>
+
+      <!-- Colonne de gauche -->
+      <Label layoutX="20.0" layoutY="25.0" styleClass="champ-label" text="ID :" />
+      <TextField fx:id="txtId" editable="false" layoutX="130.0" layoutY="20.0" prefWidth="250.0" />
+
+      <Label layoutX="20.0" layoutY="65.0" styleClass="champ-label" text="Intitulé :" />
+      <TextField fx:id="txtIntitule" layoutX="130.0" layoutY="60.0" prefWidth="250.0" />
+
+      <Label layoutX="20.0" layoutY="105.0" styleClass="champ-label" text="Domaine :" />
+      <TextField fx:id="txtDomaine" layoutX="130.0" layoutY="100.0" prefWidth="250.0" />
+
+      <Label layoutX="20.0" layoutY="145.0" styleClass="champ-label" text="Formateur :" />
+      <ComboBox fx:id="cbFormateur" layoutX="130.0" layoutY="140.0" prefWidth="250.0" />
+
+      <!-- Colonne de droite -->
+      <Label layoutX="420.0" layoutY="25.0" styleClass="champ-label" text="Durée (heures) :" />
+      <TextField fx:id="txtDuree" layoutX="560.0" layoutY="20.0" prefWidth="300.0" />
+
+      <Label layoutX="420.0" layoutY="65.0" styleClass="champ-label" text="Prix (MAD) :" />
+      <TextField fx:id="txtPrix" layoutX="560.0" layoutY="60.0" prefWidth="300.0" />
+
+      <Label layoutX="420.0" layoutY="105.0" styleClass="champ-label" text="Capacité max :" />
+      <TextField fx:id="txtCapacite" layoutX="560.0" layoutY="100.0" prefWidth="300.0" />
+
+      <Label layoutX="420.0" layoutY="145.0" styleClass="champ-label" text="Description :" />
+      <TextField fx:id="txtDescription" layoutX="560.0" layoutY="140.0" prefWidth="300.0" />
+
+      <!-- Boutons -->
+      <Button layoutX="20.0" layoutY="190.0" onAction="#ajouter" prefWidth="100.0"
+              styleClass="btn-primary" text="Ajouter" />
+      <Button layoutX="130.0" layoutY="190.0" onAction="#modifier" prefWidth="100.0"
+              styleClass="btn-primary" text="Modifier" />
+      <Button layoutX="240.0" layoutY="190.0" onAction="#supprimer" prefWidth="100.0"
+              styleClass="btn-danger" text="Supprimer" />
+      <Button layoutX="350.0" layoutY="190.0" onAction="#vider" prefWidth="100.0"
+              styleClass="btn-secondary" text="Vider" />
+
+      <!-- Recherche -->
+      <Label layoutX="20.0" layoutY="248.0" styleClass="champ-label" text="Rechercher :" />
+      <TextField fx:id="txtRecherche" layoutX="130.0" layoutY="243.0" prefWidth="320.0"
+                 promptText="Intitulé ou domaine" />
+
+      <!-- Tableau -->
+      <TableView fx:id="table" layoutX="20.0" layoutY="285.0" prefHeight="315.0" prefWidth="840.0">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+            <TableColumn fx:id="colIntitule" prefWidth="220.0" text="Intitulé" />
+            <TableColumn fx:id="colDomaine" prefWidth="110.0" text="Domaine" />
+            <TableColumn fx:id="colDuree" prefWidth="80.0" text="Durée (h)" />
+            <TableColumn fx:id="colPrix" prefWidth="90.0" text="Prix (MAD)" />
+            <TableColumn fx:id="colCapacite" prefWidth="80.0" text="Capacité" />
+            <TableColumn fx:id="colFormateur" prefWidth="210.0" text="Formateur" />
+         </columns>
+      </TableView>
+   </children>
+</AnchorPane>

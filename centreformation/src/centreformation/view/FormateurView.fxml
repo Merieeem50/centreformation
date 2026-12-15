@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="620.0" prefWidth="880.0"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="centreformation.controller.FormateurController">
+   <children>
+
+      <!-- Colonne de gauche -->
+      <Label layoutX="20.0" layoutY="25.0" styleClass="champ-label" text="ID :" />
+      <TextField fx:id="txtId" editable="false" layoutX="130.0" layoutY="20.0" prefWidth="250.0" />
+
+      <Label layoutX="20.0" layoutY="65.0" styleClass="champ-label" text="Nom :" />
+      <TextField fx:id="txtNom" layoutX="130.0" layoutY="60.0" prefWidth="250.0" />
+
+      <Label layoutX="20.0" layoutY="105.0" styleClass="champ-label" text="Prénom :" />
+      <TextField fx:id="txtPrenom" layoutX="130.0" layoutY="100.0" prefWidth="250.0" />
+
+      <!-- Colonne de droite -->
+      <Label layoutX="420.0" layoutY="25.0" styleClass="champ-label" text="Spécialité :" />
+      <TextField fx:id="txtSpecialite" layoutX="540.0" layoutY="20.0" prefWidth="320.0" />
+
+      <Label layoutX="420.0" layoutY="65.0" styleClass="champ-label" text="Téléphone :" />
+      <TextField fx:id="txtTelephone" layoutX="540.0" layoutY="60.0" prefWidth="320.0" />
+
+      <Label layoutX="420.0" layoutY="105.0" styleClass="champ-label" text="Email :" />
+      <TextField fx:id="txtEmail" layoutX="540.0" layoutY="100.0" prefWidth="320.0" />
+
+      <!-- Boutons -->
+      <Button layoutX="20.0" layoutY="150.0" onAction="#ajouter" prefWidth="100.0"
+              styleClass="btn-primary" text="Ajouter" />
+      <Button layoutX="130.0" layoutY="150.0" onAction="#modifier" prefWidth="100.0"
+              styleClass="btn-primary" text="Modifier" />
+      <Button layoutX="240.0" layoutY="150.0" onAction="#supprimer" prefWidth="100.0"
+              styleClass="btn-danger" text="Supprimer" />
+      <Button layoutX="350.0" layoutY="150.0" onAction="#vider" prefWidth="100.0"
+              styleClass="btn-secondary" text="Vider" />
+
+      <!-- Recherche -->
+      <Label layoutX="20.0" layoutY="208.0" styleClass="champ-label" text="Rechercher :" />
+      <TextField fx:id="txtRecherche" layoutX="130.0" layoutY="203.0" prefWidth="320.0"
+                 promptText="Nom, prénom ou spécialité" />
+
+      <!-- Tableau -->
+      <TableView fx:id="table" layoutX="20.0" layoutY="245.0" prefHeight="355.0" prefWidth="840.0">
+         <columns>
+            <TableColumn fx:id="colId" prefWidth="60.0" text="ID" />
+            <TableColumn fx:id="colNom" prefWidth="150.0" text="Nom" />
+            <TableColumn fx:id="colPrenom" prefWidth="150.0" text="Prénom" />
+            <TableColumn fx:id="colSpecialite" prefWidth="190.0" text="Spécialité" />
+            <TableColumn fx:id="colTelephone" prefWidth="130.0" text="Téléphone" />
+            <TableColumn fx:id="colEmail" prefWidth="160.0" text="Email" />
+         </columns>
+      </TableView>
+   </children>
+</AnchorPane>

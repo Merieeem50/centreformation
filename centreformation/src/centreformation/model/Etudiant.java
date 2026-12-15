@@ -4,8 +4,7 @@ import java.time.LocalDate;
 
 /**
  * Classe modele : represente une ligne de la table "etudiant".
- * Les noms des getters (getNom, getCin...) sont utilises par la
- * TableView pour remplir ses colonnes.
+ * Les getters (getNom, getCin...) servent a remplir les colonnes du tableau.
  */
 public class Etudiant {
 
@@ -29,6 +28,11 @@ public class Etudiant {
         this.telephone = telephone;
         this.email = email;
         this.adresse = adresse;
+    }
+
+    // Constructeur court : utilise par la liste deroulante des inscriptions
+    public Etudiant(int id, String nom, String prenom, String cin) {
+        this(id, nom, prenom, cin, null, "", "", "");
     }
 
     public int getId() {
@@ -61,5 +65,11 @@ public class Etudiant {
 
     public String getAdresse() {
         return adresse;
+    }
+
+    // Texte affiche dans une liste deroulante (ComboBox)
+    @Override
+    public String toString() {
+        return prenom + " " + nom + " (" + cin + ")";
     }
 }
