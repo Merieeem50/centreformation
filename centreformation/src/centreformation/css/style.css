@@ -1,0 +1,160 @@
+/* ============================================================
+   Feuille de style unique de l'application
+   Palette : bleu fonce #1e3a5f, bleu #2f80ed, gris clair #f4f6f9
+   ============================================================ */
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* ---------- Ecran de connexion ---------- */
+.login-root {
+    -fx-background-color: linear-gradient(to bottom right, #1e3a5f, #2f80ed);
+}
+
+.login-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 20, 0, 0, 6);
+}
+
+.login-titre {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a5f;
+}
+
+.login-sous-titre {
+    -fx-text-fill: #7a8699;
+    -fx-padding: 0 0 10 0;
+}
+
+.champ-label {
+    -fx-text-fill: #1e3a5f;
+    -fx-font-weight: bold;
+}
+
+.text-field, .password-field {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cfd6e0;
+    -fx-padding: 8 10 8 10;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #2f80ed;
+}
+
+.label-erreur {
+    -fx-text-fill: #d93025;
+    -fx-min-height: 20px;
+}
+
+/* ---------- Boutons (reutilises dans toute l'application) ---------- */
+.btn-primary {
+    -fx-background-color: #2f80ed;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1c6bd6;
+}
+
+.btn-danger {
+    -fx-background-color: #d93025;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #b3261e;
+}
+
+.btn-secondary {
+    -fx-background-color: #e3e8ef;
+    -fx-text-fill: #1e3a5f;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #d0d8e3;
+}
+
+/* ---------- Fenetre principale ---------- */
+.contenu {
+    -fx-background-color: #f4f6f9;
+}
+
+.sidebar {
+    -fx-background-color: #1e3a5f;
+    -fx-padding: 20 0 20 0;
+}
+
+.sidebar-titre {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 20 20 20;
+}
+
+.menu-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #d6e2f3;
+    -fx-font-size: 14px;
+    -fx-alignment: center-left;
+    -fx-padding: 12 20 12 20;
+    -fx-background-radius: 0;
+    -fx-cursor: hand;
+}
+
+.menu-btn:hover {
+    -fx-background-color: #2c4f7c;
+}
+
+.menu-btn-actif,
+.menu-btn-actif:hover {
+    -fx-background-color: #2f80ed;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.message-vide {
+    -fx-font-size: 18px;
+    -fx-text-fill: #7a8699;
+}
+
+/* ---------- Ecrans des modules (etudiants, formateurs...) ---------- */
+.page-titre {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a5f;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 8, 0, 0, 2);
+}
+
+/* En-tete des tableaux */
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #1e3a5f;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}

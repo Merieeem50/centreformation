@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="contenu"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="centreformation.controller.MainController">
+
+   <!-- Menu lateral -->
+   <left>
+      <VBox prefWidth="220.0" spacing="4.0" styleClass="sidebar">
+         <children>
+            <Label styleClass="sidebar-titre" text="Centre de Formation" wrapText="true" />
+
+            <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#afficherDashboard"
+                    styleClass="menu-btn" text="Tableau de bord" />
+            <Button fx:id="btnEtudiants" maxWidth="Infinity" onAction="#afficherEtudiants"
+                    styleClass="menu-btn" text="Étudiants" />
+            <Button fx:id="btnFormateurs" maxWidth="Infinity" onAction="#afficherFormateurs"
+                    styleClass="menu-btn" text="Formateurs" />
+            <Button fx:id="btnFormations" maxWidth="Infinity" onAction="#afficherFormations"
+                    styleClass="menu-btn" text="Formations" />
+            <Button fx:id="btnInscriptions" maxWidth="Infinity" onAction="#afficherInscriptions"
+                    styleClass="menu-btn" text="Inscriptions" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button maxWidth="Infinity" onAction="#deconnecter"
+                    styleClass="menu-btn" text="Déconnexion" />
+         </children>
+      </VBox>
+   </left>
+
+   <!-- Zone centrale : l'ecran affiche change selon le bouton clique -->
+   <center>
+      <StackPane fx:id="zoneContenu" />
+   </center>
+</BorderPane>
